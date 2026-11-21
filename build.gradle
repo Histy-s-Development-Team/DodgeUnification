@@ -1,0 +1,126 @@
+plugins {
+    id 'java-library'
+    id 'idea'
+    id 'net.neoforged.moddev' version '2.0.148'
+}
+
+version = mod_version
+group = mod_group_id
+
+base {
+    archivesName = mod_id
+}
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+
+neoForge {
+    version = project.neo_version
+
+    parchment {
+        mappingsVersion = project.parchment_mappings_version
+        minecraftVersion = project.parchment_minecraft_version
+    }
+
+    runs {
+        client {
+            client()
+            systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
+            // ./gradlew runClient -PquickPlayWorld="New World" joins that save straight away.
+            if (project.hasProperty('quickPlayWorld')) {
+                programArguments.addAll('--quickPlaySingleplayer', project.property('quickPlayWorld').toString())
+            }
+        }
+        server {
+            server()
+            programArgument '--nogui'
+            systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
+        }
+        configureEach {
+            systemProperty 'forge.logging.markers', 'REGISTRIES'
+            logLevel = org.slf4j.event.Level.DEBUG
+        }
+    }
+
+    mods {
+        "${mod_id}" {
+            sourceSet(sourceSets.main)
+        }
+    }
+}
+
+sourceSets.main.resources { srcDir 'src/generated/resources' }
+
+repositories {
+    maven {
+        name = 'Modrinth'
+        url = 'https://api.modrinth.com/maven'
+        content { includeGroup 'maven.modrinth' }
+    }
+}
+
+dependencies {
+    // Unified mods. Required at runtime (see neoforge.mods.toml), but never bundled.
+    compileOnly "maven.modrinth:combat-roll:${combat_roll_version}"
+    compileOnly "maven.modrinth:bossesrise:${bosses_rise_version}"
+    runtimeOnly "maven.modrinth:combat-roll:${combat_roll_version}"
+    runtimeOnly "maven.modrinth:bossesrise:${bosses_rise_version}"
+    runtimeOnly "maven.modrinth:playeranimator:${playeranimator_version}"
+    runtimeOnly "maven.modrinth:cloth-config:${cloth_config_version}"
+    runtimeOnly "maven.modrinth:geckolib:${geckolib_version}"
+
+    // Optional compat. Only ever touched from net.dodgeunification.compat.<mod> packages.
+    compileOnly "maven.modrinth:effectification:${effectification_version}"
+    compileOnly "maven.modrinth:attributification:${attributification_version}"
+    // Attributification 2.0.x mapping entries extend Fzzy Config types.
+    compileOnly "maven.modrinth:fzzy-config:${fzzy_config_version}"
+    if (project.run_with_optional_compat.toBoolean()) {
+        runtimeOnly "maven.modrinth:effectification:${effectification_version}"
+        runtimeOnly "maven.modrinth:attributification:${attributification_version}"
+        runtimeOnly "maven.modrinth:architectury-api:${architectury_version}"
+        runtimeOnly "maven.modrinth:fzzy-config:${fzzy_config_version}"
+        runtimeOnly "maven.modrinth:kotlin-for-forge:${kotlinforforge_version}"
+    }
+}
+
+var generateModMetadata = tasks.register('generateModMetadata', ProcessResources) {
+    var replaceProperties = [
+            minecraft_version               : minecraft_version,
+            minecraft_version_range         : minecraft_version_range,
+            neo_version_range               : neo_version_range,
+            loader_version_range            : loader_version_range,
+            mod_id                          : mod_id,
+            mod_name                        : mod_name,
+            mod_license                     : mod_license,
+            mod_version                     : mod_version,
+            mod_authors                     : mod_authors,
+            mod_description                 : mod_description,
+            combat_roll_version_range       : combat_roll_version_range,
+            bosses_rise_version_range       : bosses_rise_version_range,
+            effectification_version_range   : effectification_version_range,
+            attributification_version_range : attributification_version_range,
+    ]
+    inputs.properties replaceProperties
+    expand replaceProperties
+    from 'src/main/templates'
+    into 'build/generated/sources/modMetadata'
+}
+sourceSets.main.resources.srcDir generateModMetadata
+neoForge.ideSyncTask generateModMetadata
+
+tasks.named('jar', Jar) {
+    var licenseName = "LICENSE_${mod_id}"
+    from('LICENSE') {
+        rename { licenseName }
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+idea {
+    module {
+        downloadSources = true
+        downloadJavadoc = true
+    }
+}

@@ -1,0 +1,19 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "net.dodgeunification.mixin",
+  "plugin": "net.dodgeunification.mixin.DodgeUnificationMixinPlugin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "AttributeMapAccessor",
+    "AttributeMapRedirectMixin",
+    "bossesrise.DodgeRollMessageMixin"
+  ],
+  "client": [
+    "bossesrise.client.ClientEventsMixin",
+    "combatroll.client.RollEffectMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

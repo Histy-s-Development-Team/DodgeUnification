@@ -1,0 +1,11 @@
+{
+  "mappings": [
+    {
+      "source": "block_factorys_bosses:roll_count",
+      "target": "combat_roll:count",
+      "equivalence": 1.0,
+      "mode": "bidirectional",
+      "operationConversion": "DEFAULT"
+    }
+  ]
+}
