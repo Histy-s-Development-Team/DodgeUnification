@@ -11,7 +11,7 @@ This is a compatibility layer, not a fork. Both mods run unchanged and are patch
 | Mod | Version | |
 | --- | --- | --- |
 | Minecraft | 1.21.1 | required |
-| NeoForge | 21.1.262 – 21.1.264 | required |
+| NeoForge | 21.1.262 – 21.1.267 | required |
 | [Combat Roll](https://modrinth.com/mod/combat-roll) | 2.0.6+ | required (needs Player Animator and Cloth Config) |
 | [Bosses'Rise](https://modrinth.com/mod/bossesrise) | 2.1.2+ | required (needs GeckoLib) |
 | [Attributification](https://modrinth.com/mod/attributification) | 2.0.5+ | optional |
@@ -116,7 +116,7 @@ Several mods on Modrinth share a version number across loaders, which can downlo
 
 ## License
 
-Dodge Unification is under the **Dodge Unification License 1.0**; the full text is in [LICENSE](LICENSE). It is source-available, not OSI "open source", because it restricts commercial use. In short:
+Dodge Unification is under **Histy's Anti-Abandonware Mod Protection License 1.0**; the full text is in [LICENSE](LICENSE). It is source-available, not OSI "open source", because it restricts commercial use. In short:
 
 - **You may** use the mod, read and change the code, share modified source (for example as a public fork or a pull request), and put the official jar in any modpack or server.
 - **Forks stay open:** anything based on this code that you distribute must come with its full source, free, under the same license.
