@@ -11,7 +11,7 @@ This is a compatibility layer, not a fork. Both mods run unchanged and are patch
 | Mod | Version | |
 | --- | --- | --- |
 | Minecraft | 1.21.1 | required |
-| NeoForge | 21.1.262 – 21.1.267 | required |
+| NeoForge | 21.1.265 – 21.1.299 | required |
 | [Combat Roll](https://modrinth.com/mod/combat-roll) | 2.0.6+ | required (needs Player Animator and Cloth Config) |
 | [Bosses'Rise](https://modrinth.com/mod/bossesrise) | 2.1.2+ | required (needs GeckoLib) |
 | [Attributification](https://modrinth.com/mod/attributification) | 2.0.5+ | optional |
